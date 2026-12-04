@@ -122,7 +122,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;d
   <ol class="tl" id="tl"></ol>
 
   <h2 id="addh">장소 추가</h2>
-  <input type="search" id="q" placeholder="예: 오사카성, 라멘, 쇼핑, 야경" aria-labelledby="addh" autocomplete="off">
+  <input type="search" id="q" placeholder="찜한 곳·명소 검색 (예: 스시, 라멘, 전망대)" aria-labelledby="addh" autocomplete="off">
   <ul class="res" id="res"></ul>
   <div class="row" id="more"></div>
   <details>
@@ -152,6 +152,40 @@ const CAT=[
 ["헵파이브 관람차","HEP FIVE 観覧車",34.7040,135.5005,"관람차 · 쇼핑"],["한큐 우메다 백화점","阪急うめだ本店",34.7040,135.4985,"백화점"],["오사카 주택박물관","大阪くらしの今昔館",34.7106,135.5113,"에도 거리 체험"],["기타하마 레트로","北浜レトロ",34.6925,135.5068,"강변 카페"],
 ["우츠보 공원","靭公園",34.6853,135.4927,"공원 · 카페"],["만박기념공원 태양의 탑","万博記念公園 太陽の塔",34.8094,135.5323,"공원 · 교외"],["난바 파크스","なんばパークス",34.6617,135.5023,"쇼핑 · 옥상정원"],["오사카 성 고자부네 놀잇배","大阪城御座船",34.6858,135.5276,"뱃놀이"]
 ].map(([name,q,lat,lng,tag],i)=>({cid:'c'+i,name,q,lat,lng,tag}));
+const MY=[
+["간조 붓치기리 스시 우오신 미나미난바점","Ganzo Butchikiri Sushi Uoshin Minami Namba Branch",34.6680994,135.503607,"스시"],
+["이치란 도톤보리 남관","ICHIRAN Dotonbori South Building",34.6684219,135.5032242,"라멘"],
+["호텔88 신사이바시","HOTEL88 Shinsaibashi",34.6681985,135.4978176,"숙소"],
+["오코노미야키 유카리 난바워크점","Okonomiyaki Yukari Namba Walk",34.6670942,135.4980858,"오코노미야키"],
+["오코노미야키 유카리 센니치마에점","Okonomiyaki Yukari Sennichimae",34.6654565,135.5030765,"오코노미야키"],
+["스시 사카바 사시스","Sushi Sakaba Sashisu",34.6669629,135.5051421,"스시 · 이자카야"],
+["멜론빵","Melon Bread",34.6687838,135.5034912,"디저트 · 간식"],
+["류 테르 후아","Ryu Ter Hua",34.671047,135.5022261,"음식점"],
+["타코야키 주하치반 도톤보리","Takoyaki Juhachiban Dotonbori",34.66867,135.5021964,"타코야키"],
+["규카츠 토미타","Gyukatsu Tomita",34.6627484,135.5039325,"규카츠"],
+["카페 아논 난바","CAFE ANNON Namba",34.6642499,135.5041282,"카페 · 팬케이크"],
+["레드락 아메무라","Red Rock Amemura",34.6711657,135.4983997,"로스트비프 덮밥"],
+["무겐 라멘","Mugen Ramen",34.6597595,135.4984993,"라멘"],
+["초지로 호젠지 본점","CHOJIRO Hozenji",34.6677853,135.5023803,"스시"],
+["쿠시노보 호젠지","Kushinobo Osaka Hozenji",34.6675489,135.5021103,"쿠시카츠"],
+["하루코마 지점","Harukoma Branch Shop",34.7068306,135.5114674,"스시 · 텐진바시"],
+["하루코마 본점","Harukoma Main Store",34.707734,135.5116005,"스시 · 텐진바시"],
+["회전초밥 사카에","Kaiten Sushi Sakae",34.7027374,135.5028414,"회전초밥"],
+["사카에 스시","Sakae Sushi",34.6702487,135.5044772,"스시"],
+["기슈 야이치 한큐우메다","Edomae kaitenzushi Kishu Yaichi Hankyu Umeda",34.7030282,135.4987641,"회전초밥"],
+["나카자키니시 4-1-12","4-1-12 Nakazakinishi",34.7088135,135.5035434,"나카자키초"],
+["로바타야키 마고메","Robatayaki Magome",34.7065076,135.4978406,"로바타야키"],
+["우나기 쿠시야키 이즈모","Unagi Kushiyaki Izumo",34.703138,135.4954255,"장어 꼬치"],
+["스시 히로 본점","鮨ひろ 本店",34.6511457,135.5041827,"스시"],
+["하루코마 (구조)","HARUKOMA",34.6654074,135.4657493,"스시"],
+["센니치마에","Sennichimae",34.6673782,135.5045713,"거리"],
+["스시 봉봉 오사카","Sushi BONBON Osaka",34.6667817,135.5019624,"스시"],
+["모미지","Momiji",34.6664623,135.5139638,"음식점"],
+["오코노미야키 사카바 오","Okonomiyaki Sakaba O",34.6680616,135.5007881,"오코노미야키"],
+["엔도 스시 중앙시장점","Endo Sushi Central Market",34.6842148,135.4795332,"스시 · 시장"],
+["오사카 호코 마리나","Osaka Hokko Marina",34.674366,135.4101066,"요트 항구"],
+["오사카항","大阪港",34.6559093,135.4295655,"항구"]
+].map(([name,q,lat,lng,tag],i)=>({cid:'m'+i,name,q,lat,lng,tag,mine:true}));
 const START=[{name:"난바역",q:"なんば駅",lat:34.6627,lng:135.5016},{name:"오사카역 (우메다)",q:"大阪駅",lat:34.7025,lng:135.4959},{name:"신오사카역",q:"新大阪駅",lat:34.7334,lng:135.5002},{name:"간사이국제공항",q:"関西国際空港",lat:34.4320,lng:135.2304}];
 
 const $=id=>document.getElementById(id);
@@ -286,9 +320,9 @@ function addPlace(p){if(S.places.length>=20){toast('최대 20곳까지 넣을 �
 let aiRes=[];
 function search(){
   const q=$('q').value.trim().toLowerCase(),have=new Set(S.places.map(p=>p.q));
-  const list=CAT.filter(c=>!have.has(c.q)&&(!q||(c.name+c.q+c.tag).toLowerCase().includes(q))).slice(0,q?12:6);
+  const mine=MY.filter(c=>!have.has(c.q)&&(!q||(c.name+c.q+c.tag).toLowerCase().includes(q)));const list=[...mine,...CAT.filter(c=>!have.has(c.q)&&(!q||(c.name+c.q+c.tag).toLowerCase().includes(q))).slice(0,q?12:0)];
   const all=[...aiRes.filter(c=>!have.has(c.q)),...list];
-  $('res').innerHTML=all.map((c,i)=>`<li><div><b>${esc(c.name)}</b><small>${esc(c.tag)}</small></div><div class="tools"><a class="btn" href="${gPlace(c)}" target="_blank" rel="noopener">지도</a><button data-i="${i}">추가</button></div></li>`).join('')||`<li class="note">목록에 없어요. 구글맵에서 찾은 뒤 아래 “직접 추가”로 넣어 주세요.</li>`;
+  $('res').innerHTML=all.map((c,i)=>`<li><div><b>${esc(c.name)}</b><small>${c.mine?'찜한 곳 · ':''}${esc(c.tag)}</small></div><div class="tools"><a class="btn" href="${gPlace(c)}" target="_blank" rel="noopener">지도</a><button data-i="${i}">추가</button></div></li>`).join('')||`<li class="note">목록에 없어요. 구글맵에서 찾은 뒤 아래 “직접 추가”로 넣어 주세요.</li>`;
   $('res').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){addPlace(all[+b.dataset.i]);if(all[+b.dataset.i].ai)aiRes=aiRes.filter(x=>x!==all[+b.dataset.i]);}};
   $('more').innerHTML=(q?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent($('q').value.trim()+' 大阪')}">구글맵에서 검색</a>`:'');
   

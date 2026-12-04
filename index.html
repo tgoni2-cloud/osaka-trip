@@ -78,6 +78,7 @@ ol.tl{list-style:none;margin:16px 0 0;padding:0}
 @media(max-width:420px){.info{grid-template-columns:minmax(0,1fr)}}
 .tabs{display:flex;gap:6px;margin-top:14px}.tabs button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);flex:1}.tabs button[aria-selected=true]{background:#fff;color:var(--red);border-color:#fff}.vl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.vl a{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border-radius:12px;padding:8px;min-height:44px}.vl .th{width:128px;aspect-ratio:16/9;border-radius:8px;background:var(--line) center/cover;display:grid;place-items:center;color:var(--mute);font-size:12px;overflow:hidden}.vl .th img{width:100%;height:100%;object-fit:cover}.vl b{font-weight:600;font-size:15px;line-height:1.35}
 .memo{font-size:14px;background:var(--bg);border-radius:8px;padding:6px 8px;margin:0 0 8px;line-height:1.45}.fix{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-bottom:8px}.fix input{width:auto;min-height:36px;font-size:16px}.why{background:var(--card);border-radius:14px;padding:4px 14px 10px}.why p{margin:10px 0}
+.gm{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3.8;background:var(--card)}.gm iframe{width:100%;height:100%;border:0;display:block}#gml li{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:52px}#gml li.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}#gml b{flex:1;font-size:15px;font-weight:600}#gml small{display:block;font-weight:400;color:var(--mute);font-size:13px}#gml .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}#gml .k.l{background:var(--sand);color:var(--ink)}
 details{margin-top:12px}
 /* 부산 앱과 같은 iOS 느낌: 시스템 글꼴, 반투명 상단바, 하단 탭바 */
 :root{--bg:light-dark(#f6f3ee,#121214);--card:light-dark(#ffffff,#1e1e22);--ink:light-dark(#1a1a1e,#f2f0ec);--mute:light-dark(#6b6670,#a5a1aa);--line:light-dark(#e7e1d8,#303036);--sand:light-dark(#efe8dc,#26262b)}
@@ -155,6 +156,13 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   </details>
 </section>
 <section id="v-map" hidden>
+  <div class="gm"><iframe id="gmf" title="구글맵" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  <p class="note" id="gmcap" style="margin:8px 2px"></p>
+  <a class="btn pri" id="gall2" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-bottom:6px;background:var(--red);color:#fff">구글맵 앱에서 전체 동선 열기</a>
+  <h2>구간 · 장소 골라 보기</h2>
+  <ul class="res" id="gml"></ul>
+  <h2>한눈에 보는 동선</h2>
+
   <div class="fig" id="fig"><svg id="map" role="img" aria-label="동선 지도"></svg></div>
   <div class="legend"><span><i style="background:var(--metro)"></i>지하철·전철</span><span><i style="background:var(--taxi)"></i>택시</span><span><i style="background:var(--walk)"></i>도보</span><span id="kmtotal"></span></div>
 
@@ -314,7 +322,7 @@ function render(){
   });
   if(!S.places.length)h+=`<li class="empty">아직 장소가 없어요. 아래에서 검색해 추가하세요.</li>`;
   $('tl').innerHTML=h;
-  drawMap(P);search();
+  drawMap(P);search();if(!$('v-map').hidden)renderGmap();
 }
 
 function drawMap(P){
@@ -438,7 +446,22 @@ async function loadYt(){
   }catch(e){$('ytn').textContent='최신 목록을 불러오지 못해 고정 목록을 보여드려요. 인터넷 연결을 확인해 주세요.';$('ytStatic').hidden=false}
 }
 
-let view='plan';function tab(n){view=n;for(const v of ["plan", "search", "map", "yt", "share"])$('v-'+v).hidden=v!==n;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===n));window.scrollTo(0,0);if(n==='map')drawMap(plan());if(n==='yt'&&typeof loadYt==='function')loadYt()}
+let gsel='l0';
+const gEmbed=it=>it.kind==='leg'?`https://maps.google.com/maps?saddr=${it.a.lat},${it.a.lng}&daddr=${it.b.lat},${it.b.lng}&dirflg=${it.walk?'w':'r'}&hl=ko&output=embed`:`https://maps.google.com/maps?q=${it.p.lat},${it.p.lng}+(${encodeURIComponent(it.p.name)})&z=16&hl=ko&output=embed`;
+function renderGmap(){
+  const P=plan(),items=[];
+  P.pts.forEach((p,i)=>{items.push({kind:'pt',id:'p'+i,p,k:i===0?'S':i===P.pts.length-1?'E':String(i),t:p.name,s:i===0?clock(toMin(S.t0))+' 출발':clock(P.arr[i-1])+(i===P.pts.length-1?' 도착':'')});
+    const l=P.legs[i];if(l)items.push({kind:'leg',id:'l'+i,a:l.a,b:l.b,walk:l.c.mode==='walk',k:'',t:(l.c.mode==='taxi'?'택시':l.c.mode==='walk'?'도보':'대중교통')+' '+hm(l.c.min),s:`${l.a.name} → ${l.b.name}`})});
+  if(!items.find(x=>x.id===gsel))gsel='l0';
+  const cur=items.find(x=>x.id===gsel)||items[0];if(!cur)return;
+  const u=gEmbed(cur);if($('gmf').getAttribute('src')!==u)$('gmf').setAttribute('src',u);
+  $('gmcap').textContent=cur.kind==='leg'?`${cur.s} · 구글맵 ${cur.walk?'도보':'대중교통'} 길찾기`:`${cur.t} 위치`;
+  $('gall2').href=$('gall').href;
+  $('gml').innerHTML=items.map(x=>`<li class="${x.id===gsel?'on':''}" data-g="${x.id}"><span class="k ${x.kind==='leg'?'l':''}">${x.kind==='leg'?'↓':esc(x.k)}</span><b>${esc(x.t)}<small>${esc(x.s)}</small></b></li>`).join('');
+}
+$('gml').addEventListener('click',e=>{const li=e.target.closest('li[data-g]');if(!li)return;gsel=li.dataset.g;renderGmap();window.scrollTo({top:0,behavior:'smooth'})});
+
+let view='plan';function tab(n){view=n;for(const v of ["plan", "search", "map", "yt", "share"])$('v-'+v).hidden=v!==n;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===n));window.scrollTo(0,0);if(n==='map'){drawMap(plan());renderGmap()}if(n==='yt'&&typeof loadYt==='function')loadYt()}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)tab(b.dataset.v)});
 showFx();loadFx();loadWx();
 }

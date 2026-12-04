@@ -34,7 +34,7 @@ h1{font:400 34px/1.05 "Black Han Sans",sans-serif;margin:0;text-wrap:balance}
 .cmp div.on{border-color:var(--ink)}
 .cmp b{display:block;font-size:13px;color:var(--mute);font-weight:600}
 .cmp strong{display:block;font-size:19px;white-space:nowrap}
-.cmp span{font-size:13px;color:var(--mute);white-space:nowrap}
+.cmp span{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
 .fig{position:relative;height:300px;margin:12px 0 4px;background:var(--card);border-radius:14px;overflow:hidden}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
@@ -76,6 +76,8 @@ ol.tl{list-style:none;margin:16px 0 0;padding:0}
 .toast button{background:transparent;color:var(--bg);border-color:transparent;text-decoration:underline}
 .toast[hidden]{display:none}
 .empty{padding:24px;text-align:center;color:var(--mute);background:var(--card);border-radius:14px}
+.info{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;margin-top:16px}.info>div{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px}.info b{display:block;font-size:13px;color:var(--mute);font-weight:600}.info strong{font-size:19px;white-space:nowrap}.info input{width:5.5em;min-height:36px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:0 6px;background:var(--bg);color:var(--ink)}.wd{display:flex;gap:10px;overflow-x:auto;margin-top:4px;font-size:12px;color:var(--mute)}.wd span{flex:none;text-align:center}.wd .t{color:var(--red);font-weight:700}
+@media(max-width:420px){.info{grid-template-columns:minmax(0,1fr)}}
 details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:no-preference){.stop,.leg{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 @media(max-width:380px){.cmp strong{font-size:16px}.opts{grid-template-columns:minmax(0,1fr)}}
@@ -86,11 +88,15 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;d
   <h1>오사카 당일치기</h1>
   <div class="sub">
     <span id="sync"><span class="dot"></span>이 아이폰에 자동 저장</span>
-    <label>날짜 <input type="text" id="date" inputmode="numeric" placeholder="12월 20일" aria-label="여행 날짜"></label>
+    <label style="display:flex;align-items:center;gap:6px;white-space:nowrap">날짜 <input style="width:10em" type="text" id="date" inputmode="numeric" placeholder="12월 20일" aria-label="여행 날짜"></label>
   </div>
 </div></header>
 
 <div class="wrap">
+  <div class="info">
+    <div id="wx"><b>여행일 오사카 날씨 (12월 21일)</b><strong id="wxm">불러오는 중…</strong><div class="note" id="wxs"></div><div class="wd" id="wxd"></div></div>
+    <div id="fx"><b>환율 · 100엔당 원</b><strong><input type="number" id="rate" inputmode="decimal" step="0.1" aria-label="100엔당 원">원</strong><div class="note" id="fxs"></div></div>
+  </div>
   <div class="cmp" id="cmp" aria-live="polite"></div>
   <div class="fig" id="fig"><svg id="map" role="img" aria-label="동선 지도"></svg></div>
   <div class="legend"><span><i style="background:var(--metro)"></i>지하철·전철</span><span><i style="background:var(--taxi)"></i>택시</span><span><i style="background:var(--walk)"></i>도보</span><span id="kmtotal"></span></div>
@@ -192,6 +198,27 @@ const START=[{name:"난바역",q:"なんば駅",lat:34.6627,lng:135.5016},{name:
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=n=>'¥'+Math.round(n).toLocaleString('ja-JP');
+const TRIP='2026-12-21',WX_LAT=34.69,WX_LNG=135.50;
+const WMO=c=>c===0?'맑음':c<=2?'대체로 맑음':c===3?'흐림':c<=48?'안개':c<=57?'이슬비':c<=67?'비':c<=77?'눈':c<=82?'소나기':c<=86?'눈 소나기':'뇌우';
+let FX={per100:820.9,src:'한국수출입은행 매매기준율',at:'2026-12-04',mine:false};
+try{const f=JSON.parse(localStorage.getItem('osaka-fx'));if(f&&f.per100>0)FX=f}catch(e){}
+const krw=n=>'약 '+(Math.round(n*FX.per100/100/100)*100).toLocaleString('ko-KR')+'원';
+function showFx(){$('rate').value=FX.per100;$('fxs').textContent=FX.mine?'직접 입력한 환율':`${FX.src} · ${FX.at}`}
+$('rate').onchange=e=>{const v=+e.target.value;if(v>100&&v<3000){FX={per100:v,src:'',at:'',mine:true};try{localStorage.setItem('osaka-fx',JSON.stringify(FX))}catch(_){}}showFx();render()};
+async function getJSON(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+async function loadFx(){if(FX.mine)return;try{const j=await getJSON('https://open.er-api.com/v6/latest/JPY');const k=j&&j.rates&&+j.rates.KRW;if(k>1&&k<30){FX={per100:Math.round(k*1000)/10,src:'실시간 시세(open.er-api)',at:String(j.time_last_update_utc||'').slice(5,16),mine:false};try{localStorage.setItem('osaka-fx',JSON.stringify(FX))}catch(_){}showFx();render()}}catch(e){}}
+async function loadWx(){
+  const normal=()=>{$('wxm').textContent='평년 최고 12° / 최저 5°';$('wxs').textContent='12월 하순 오사카 평년값이에요. 실제 예보는 여행 16일 전(12월 5일쯤)부터 나와요.'};
+  try{const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${WX_LAT}&longitude=${WX_LNG}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=temperature_2m,precipitation_probability,weather_code&timezone=Asia%2FTokyo&forecast_days=16`);
+    const d=j.daily,i=d.time.indexOf(TRIP);
+    $('wxd').innerHTML=d.time.slice(0,16).map((t,k)=>`<span class="${t===TRIP?'t':''}">${esc(t.slice(5).replace('-','/'))}<br>${esc(WMO(d.weather_code[k]))}<br>${Math.round(d.temperature_2m_max[k])}°/${Math.round(d.temperature_2m_min[k])}°</span>`).join('');
+    if(i<0){normal();return}
+    $('wxm').textContent=`${WMO(d.weather_code[i])} · ${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°`;
+    const hs=j.hourly.time.map((t,k)=>({t,k})).filter(x=>x.t.startsWith(TRIP)&&[9,12,15,18,21].includes(+x.t.slice(11,13)));
+    $('wxs').textContent=`비 올 확률 최대 ${d.precipitation_probability_max[i]??'-'}% · `+hs.map(x=>`${x.t.slice(11,13)}시 ${Math.round(j.hourly.temperature_2m[x.k])}° ${j.hourly.precipitation_probability[x.k]??0}%`).join(', ');
+  }catch(e){normal();$('wxs').textContent+=' 이 화면에선 실시간 예보를 불러올 수 없어요.'}
+}
+
 const hm=m=>{m=Math.round(m);return m<60?m+'분':Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':'')};
 const clock=m=>{m=Math.round(m)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -233,7 +260,7 @@ const toMin=s=>{const[h,m]=(s||'10:00').split(':').map(Number);return h*60+(m||0
 function render(){
   const P=plan(),stays=S.places.reduce((s,p)=>s+(+p.stay||0),0);
   const end=toMin(S.t0)+P.tot.min+stays;
-  const box=(lab,o,on)=>`<div class="${on?'on':''}"><b>${lab}</b><strong>${won(o.cost)}</strong><span>이동 ${hm(o.min)}</span></div>`;
+  const box=(lab,o,on)=>`<div class="${on?'on':''}"><b>${lab}</b><strong>${won(o.cost)}</strong><span>${krw(o.cost)}</span><span>이동 ${hm(o.min)}</span></div>`;
   const modes=new Set(P.legs.map(l=>l.c.mode==='walk'?'metro':l.c.mode));
   $('cmp').innerHTML=box('지금 계획',P.tot,true)+box('전부 대중교통 (2인)',P.allM,false)+box('전부 택시',P.allT,false);
   $('kmtotal').textContent=`총 ${P.tot.km.toFixed(1)}km · 일정 종료 ${clock(end)}`;
@@ -244,7 +271,7 @@ function render(){
   let h=`<li class="stop"><div class="time">${clock(toMin(S.t0))}</div><div class="card"><h3><span class="num end">S</span>${esc(A.name)}</h3><div class="meta">${esc(A.note||'출발')}</div></div></li>`;
   P.legs.forEach((l,i)=>{
     const isEnd=i===P.legs.length-1,key=isEnd?'end':S.places[i].id,col=l.c.mode==='taxi'?'var(--taxi)':l.c.mode==='walk'?'var(--walk)':'var(--metro)';
-    const o=(m,c,lab)=>`<button class="opt ${m} ${l.c.mode===m?'on':''}" data-leg="${key}" data-m="${m}"><b>${lab} ${hm(c.min)}</b><small>${c.cost?won(c.cost)+(m==='metro'?' · 2인':''):'무료'}</small></button>`;
+    const o=(m,c,lab)=>`<button class="opt ${m} ${l.c.mode===m?'on':''}" data-leg="${key}" data-m="${m}"><b>${lab} ${hm(c.min)}</b><small>${c.cost?won(c.cost)+(m==='metro'?' · 2인':''):'무료'}</small>${c.cost?`<small>${krw(c.cost)}</small>`:''}</button>`;
     const first=l.e.d<0.9?o('walk',l.e.walk,'도보'):o('metro',l.e.metro,'지하철');
     h+=`<li class="leg"><div class="bar" style="background:${col}"></div><div><div class="opts">${first}${o('taxi',l.e.taxi,'택시')}</div><div class="legline"><span>${l.e.r.toFixed(1)}km</span><a href="${gDir(l.a,l.b,l.e.d<0.9?'walking':'transit')}" target="_blank" rel="noopener">구글맵 ${l.e.d<0.9?'도보':'대중교통'} 길찾기</a><a href="${gDir(l.a,l.b,'driving')}" target="_blank" rel="noopener">자동차(택시)</a></div></div></li>`;
     if(isEnd){h+=`<li class="stop"><div class="time">${clock(P.arr[i])}</div><div class="card"><h3><span class="num end">E</span>${esc(B.name)}</h3><div class="meta">${esc(B.note||'도착')}</div>${dlLine(P.arr[i])}</div></li>`;return}
@@ -368,6 +395,7 @@ $('imp').onclick=()=>{const c=codeFrom($('paste').value);if(!c){$('impmsg').text
 window.addEventListener('hashchange',checkHash);
 render();save();checkHash();
 if(web&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+showFx();loadFx();loadWx();
 }
 </script>
 </body>

@@ -118,6 +118,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;d
     <label>출발지<select id="from"></select></label>
     <label>도착지<select id="to"></select></label>
     <label>출발 시각<input type="time" id="t0" value="10:00"></label>
+    <label style="grid-column:1/-1">도착 마감 (공항은 탑승 3시간 전 권장)<input type="time" id="dl"></label>
   </div>
   <ol class="tl" id="tl"></ol>
 
@@ -186,7 +187,7 @@ const MY=[
 ["오사카 호코 마리나","Osaka Hokko Marina",34.674366,135.4101066,"요트 항구"],
 ["오사카항","大阪港",34.6559093,135.4295655,"항구"]
 ].map(([name,q,lat,lng,tag],i)=>({cid:'m'+i,name,q,lat,lng,tag,mine:true}));
-const START=[{name:"난바역",q:"なんば駅",lat:34.6627,lng:135.5016},{name:"오사카역 (우메다)",q:"大阪駅",lat:34.7025,lng:135.4959},{name:"신오사카역",q:"新大阪駅",lat:34.7334,lng:135.5002},{name:"간사이국제공항",q:"関西国際空港",lat:34.4320,lng:135.2304}];
+const START=[{name:"난바역",q:"なんば駅",lat:34.6627,lng:135.5016},{name:"오사카역 (우메다)",q:"大阪駅",lat:34.7025,lng:135.4959},{name:"신오사카역",q:"新大阪駅",lat:34.7334,lng:135.5002},{name:"간사이국제공항 T1",q:"関西国際空港 第1ターミナル",lat:34.4320,lng:135.2304,note:"KE738 02:15 출발 (다음 날 새벽, T1)"},{name:"오사카항 국제페리터미널",q:"大阪港国際フェリーターミナル",lat:34.6386,lng:135.4155,note:"팬스타 09:00 도착 · 입국 심사 후 출발"}];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -198,7 +199,7 @@ const gq=p=>p.q||(p.lat.toFixed(5)+','+p.lng.toFixed(5));
 const gPlace=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q?p.q+' 大阪':p.lat+','+p.lng);
 const gDir=(a,b,mode)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(gq(a))+'&destination='+encodeURIComponent(gq(b))+'&travelmode='+mode;
 
-let S={places:[],from:0,to:0,t0:'10:00',endMode:'auto',date:''};
+let S={places:[],from:4,to:3,t0:'10:00',endMode:'auto',date:'',dl:''};
 let lastBy=null,undoState=null,tTimer=null;
 
 function km(a,b){const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lng-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
@@ -226,6 +227,7 @@ function plan(override){
   }
   return {pts,legs,arr,tot,allM,allT};
 }
+function dlLine(t){if(!S.dl)return '';const d=toMin(S.dl)+(toMin(S.dl)<toMin(S.t0)?1440:0),m=Math.round(d-t);return m>=0?`<div class="meta" style="color:var(--metro);font-weight:600">마감 ${S.dl}까지 ${hm(m)} 여유</div>`:`<div class="meta" style="color:var(--red);font-weight:700">마감 ${S.dl}보다 ${hm(-m)} 늦어요. 장소를 줄이거나 택시를 쓰세요</div>`}
 const toMin=s=>{const[h,m]=(s||'10:00').split(':').map(Number);return h*60+(m||0)};
 
 function render(){
@@ -235,17 +237,17 @@ function render(){
   const modes=new Set(P.legs.map(l=>l.c.mode==='walk'?'metro':l.c.mode));
   $('cmp').innerHTML=box('지금 계획',P.tot,true)+box('전부 대중교통 (2인)',P.allM,false)+box('전부 택시',P.allT,false);
   $('kmtotal').textContent=`총 ${P.tot.km.toFixed(1)}km · 일정 종료 ${clock(end)}`;
-  $('from').value=S.from;$('to').value=S.to;$('t0').value=S.t0;if(document.activeElement!==$('date'))$('date').value=S.date||'';
+  $('from').value=S.from;$('to').value=S.to;$('t0').value=S.t0;$('dl').value=S.dl||'';if(document.activeElement!==$('date'))$('date').value=S.date||'';
   const [A,B]=ends();
   const wp=S.places.slice(0,9).map(gq).join('|');
   $('gall').href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(gq(A))+'&destination='+encodeURIComponent(gq(B))+(wp?'&waypoints='+encodeURIComponent(wp):'')+'&travelmode=driving';
-  let h=`<li class="stop"><div class="time">${clock(toMin(S.t0))}</div><div class="card"><h3><span class="num end">S</span>${esc(A.name)}</h3><div class="meta">출발</div></div></li>`;
+  let h=`<li class="stop"><div class="time">${clock(toMin(S.t0))}</div><div class="card"><h3><span class="num end">S</span>${esc(A.name)}</h3><div class="meta">${esc(A.note||'출발')}</div></div></li>`;
   P.legs.forEach((l,i)=>{
     const isEnd=i===P.legs.length-1,key=isEnd?'end':S.places[i].id,col=l.c.mode==='taxi'?'var(--taxi)':l.c.mode==='walk'?'var(--walk)':'var(--metro)';
     const o=(m,c,lab)=>`<button class="opt ${m} ${l.c.mode===m?'on':''}" data-leg="${key}" data-m="${m}"><b>${lab} ${hm(c.min)}</b><small>${c.cost?won(c.cost)+(m==='metro'?' · 2인':''):'무료'}</small></button>`;
     const first=l.e.d<0.9?o('walk',l.e.walk,'도보'):o('metro',l.e.metro,'지하철');
     h+=`<li class="leg"><div class="bar" style="background:${col}"></div><div><div class="opts">${first}${o('taxi',l.e.taxi,'택시')}</div><div class="legline"><span>${l.e.r.toFixed(1)}km</span><a href="${gDir(l.a,l.b,l.e.d<0.9?'walking':'transit')}" target="_blank" rel="noopener">구글맵 ${l.e.d<0.9?'도보':'대중교통'} 길찾기</a><a href="${gDir(l.a,l.b,'driving')}" target="_blank" rel="noopener">자동차(택시)</a></div></div></li>`;
-    if(isEnd){h+=`<li class="stop"><div class="time">${clock(P.arr[i])}</div><div class="card"><h3><span class="num end">E</span>${esc(B.name)}</h3><div class="meta">도착</div></div></li>`;return}
+    if(isEnd){h+=`<li class="stop"><div class="time">${clock(P.arr[i])}</div><div class="card"><h3><span class="num end">E</span>${esc(B.name)}</h3><div class="meta">${esc(B.note||'도착')}</div>${dlLine(P.arr[i])}</div></li>`;return}
     const p=S.places[i];
     h+=`<li class="stop" data-id="${p.id}"><div class="time">${clock(P.arr[i])}</div><div class="card"><h3><span class="num">${i+1}</span>${esc(p.name)}</h3><div class="meta">${esc(p.tag||'')}</div>
     <div class="row" style="justify-content:space-between"><div class="stay"><span>머무름</span><button data-act="st-" aria-label="30분 줄이기">−</button><b>${hm(+p.stay||0)}</b><button data-act="st+" aria-label="30분 늘리기">+</button></div>
@@ -295,7 +297,7 @@ function commit(fn,msg){undoState=JSON.stringify(S);fn();render();save();if(msg)
 function toast(m,canUndo){$('tmsg').textContent=m;$('undo').hidden=!canUndo;$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>$('toast').hidden=true,5000)}
 $('undo').onclick=()=>{if(!undoState)return;S=JSON.parse(undoState);undoState=null;$('toast').hidden=true;render();save()};
 
-function save(){try{localStorage.setItem('osaka-trip',JSON.stringify(S));setSync('이 아이폰에 자동 저장',true)}catch(e){setSync('저장 안 됨 · 사파리 개인정보 보호 모드를 꺼 주세요',false)}}
+function save(){try{localStorage.setItem('osaka-trip-v2',JSON.stringify(S));setSync('이 아이폰에 자동 저장',true)}catch(e){setSync('저장 안 됨 · 사파리 개인정보 보호 모드를 꺼 주세요',false)}}
 function setSync(t,on){$('sync').innerHTML=`<span class="dot ${on?'':'off'}"></span>`+esc(t)}
 $('tl').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -312,6 +314,7 @@ $('allm').onclick=()=>commit(()=>{S.places.forEach(p=>p.leg='auto');S.endMode='a
 $('allt').onclick=()=>commit(()=>{S.places.forEach(p=>p.leg='taxi');S.endMode='taxi'},'모든 구간을 택시로 바꿨어요');
 const opts=START.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');$('from').innerHTML=opts;$('to').innerHTML=opts;
 $('from').onchange=e=>commit(()=>S.from=+e.target.value);$('to').onchange=e=>commit(()=>S.to=+e.target.value);
+$('dl').onchange=e=>commit(()=>S.dl=e.target.value||'');
 $('t0').onchange=e=>commit(()=>S.t0=e.target.value||'10:00');
 $('date').onchange=e=>commit(()=>S.date=e.target.value.slice(0,30));
 
@@ -334,18 +337,18 @@ $('madd').onclick=()=>{const name=$('mname').value.trim(),pos=parsePos($('mpos')
   if(!pos||Math.abs(pos.lat-34.7)>1.5||Math.abs(pos.lng-135.5)>1.5){$('mmsg').textContent='좌표를 찾지 못했어요. 구글맵 주소창 링크나 “34.66, 135.50” 형식으로 붙여넣어 주세요.';return}
   addPlace({name,lat:pos.lat,lng:pos.lng,tag:'직접 추가'});$('mname').value='';$('mpos').value='';};
 
-function adopt(d){if(!d||!Array.isArray(d.places))return false;S={places:d.places.filter(p=>p&&isFinite(p.lat)&&isFinite(p.lng)).map(p=>({...p,name:String(p.name||'장소'),id:String(p.id||uid())})),from:+d.from||0,to:+d.to||0,t0:/^\d\d:\d\d$/.test(d.t0)?d.t0:'10:00',endMode:d.endMode||'auto',date:String(d.date||'')};lastBy=d.by||null;return true}
-const SEED={from:0,to:0,t0:'10:00',endMode:'auto',date:'',places:[
+function adopt(d){if(!d||!Array.isArray(d.places))return false;S={places:d.places.filter(p=>p&&isFinite(p.lat)&&isFinite(p.lng)).map(p=>({...p,name:String(p.name||'장소'),id:String(p.id||uid())})),from:+d.from||0,to:+d.to||0,t0:/^\d\d:\d\d$/.test(d.t0)?d.t0:'10:00',endMode:d.endMode||'auto',date:String(d.date||''),dl:/^\d\d:\d\d$/.test(d.dl)?d.dl:''};lastBy=d.by||null;return true}
+const SEED={from:4,to:3,t0:'10:00',endMode:'auto',date:'12월 21일 (월)',dl:'23:00',places:[
 {id:'s2',name:'우메다 스카이빌딩 공중정원',q:'梅田スカイビル 空中庭園展望台',lat:34.7053,lng:135.4898,tag:'전망대',stay:60,leg:'auto'},
 {id:'s1',name:'도톤보리 글리코 간판',q:'道頓堀 グリコサイン',lat:34.6687,lng:135.5013,tag:'먹거리 · 사진 명소',stay:60,leg:'auto'},
 {id:'s4',name:'구로몬 시장',q:'黒門市場',lat:34.6655,lng:135.5067,tag:'시장 · 먹거리',stay:60,leg:'auto'},
 {id:'s5',name:'신세카이 츠텐카쿠',q:'通天閣',lat:34.6525,lng:135.5063,tag:'전망 · 꼬치튀김',stay:60,leg:'auto'}]};
-let loaded=false;try{loaded=adopt(JSON.parse(localStorage.getItem('osaka-trip')))}catch(e){}
+let loaded=false;try{loaded=adopt(JSON.parse(localStorage.getItem('osaka-trip-v2')))}catch(e){}
 if(!loaded)adopt(SEED);
 const b64e=str=>{const u=new TextEncoder().encode(str);let b='';u.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=str=>{str=str.replace(/-/g,'+').replace(/_/g,'/');const b=atob(str);return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))};
-function encode(){return b64e(JSON.stringify({v:1,f:S.from,o:S.to,t:S.t0,e:S.endMode,d:S.date,p:S.places.map(p=>[p.name,p.q||'',+(+p.lat).toFixed(5),+(+p.lng).toFixed(5),p.tag||'',+p.stay||0,p.leg||'auto'])}))}
-function decode(code){const o=JSON.parse(b64d(code));if(!o||!Array.isArray(o.p))throw 0;return{from:o.f,to:o.o,t0:o.t,endMode:o.e,date:o.d,places:o.p.slice(0,20).map(a=>({id:uid(),name:String(a[0]).slice(0,40),q:String(a[1]).slice(0,60),lat:+a[2],lng:+a[3],tag:String(a[4]).slice(0,40),stay:+a[5]||0,leg:['auto','metro','taxi','walk'].includes(a[6])?a[6]:'auto'}))}}
+function encode(){return b64e(JSON.stringify({v:1,f:S.from,o:S.to,t:S.t0,e:S.endMode,d:S.date,l:S.dl,p:S.places.map(p=>[p.name,p.q||'',+(+p.lat).toFixed(5),+(+p.lng).toFixed(5),p.tag||'',+p.stay||0,p.leg||'auto'])}))}
+function decode(code){const o=JSON.parse(b64d(code));if(!o||!Array.isArray(o.p))throw 0;return{from:o.f,to:o.o,t0:o.t,endMode:o.e,date:o.d,dl:o.l,places:o.p.slice(0,20).map(a=>({id:uid(),name:String(a[0]).slice(0,40),q:String(a[1]).slice(0,60),lat:+a[2],lng:+a[3],tag:String(a[4]).slice(0,40),stay:+a[5]||0,leg:['auto','metro','taxi','walk'].includes(a[6])?a[6]:'auto'}))}}
 const web=/^https?:$/.test(location.protocol);
 function link(){const c=encode();return web?location.origin+location.pathname+'#p='+c:'오사카 일정 코드: '+c}
 function codeFrom(t){const m=String(t).match(/[#:]\s*p=([A-Za-z0-9_-]+)/)||String(t).match(/코드:\s*([A-Za-z0-9_-]{20,})/)||String(t).trim().match(/^([A-Za-z0-9_-]{20,})$/);return m?m[1]:null}

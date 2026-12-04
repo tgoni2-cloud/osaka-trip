@@ -6,11 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="오사카">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#d7392b">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f3ee">
 <title>오사카 당일치기</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 둘이서 들고 다니는 다정한 여행 수첩, 정보는 정확하게
    IDEA: 오사카 지하철 노선도 + 택시 영수증. 정류장이 이어지는 하나의 선
@@ -80,47 +78,57 @@ ol.tl{list-style:none;margin:16px 0 0;padding:0}
 @media(max-width:420px){.info{grid-template-columns:minmax(0,1fr)}}
 .tabs{display:flex;gap:6px;margin-top:14px}.tabs button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);flex:1}.tabs button[aria-selected=true]{background:#fff;color:var(--red);border-color:#fff}.vl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.vl a{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border-radius:12px;padding:8px;min-height:44px}.vl .th{width:128px;aspect-ratio:16/9;border-radius:8px;background:var(--line) center/cover;display:grid;place-items:center;color:var(--mute);font-size:12px;overflow:hidden}.vl .th img{width:100%;height:100%;object-fit:cover}.vl b{font-weight:600;font-size:15px;line-height:1.35}
 .memo{font-size:14px;background:var(--bg);border-radius:8px;padding:6px 8px;margin:0 0 8px;line-height:1.45}.fix{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-bottom:8px}.fix input{width:auto;min-height:36px;font-size:16px}.why{background:var(--card);border-radius:14px;padding:4px 14px 10px}.why p{margin:10px 0}
-details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details{margin-top:12px}
+/* 부산 앱과 같은 iOS 느낌: 시스템 글꼴, 반투명 상단바, 하단 탭바 */
+:root{--bg:light-dark(#f6f3ee,#121214);--card:light-dark(#ffffff,#1e1e22);--ink:light-dark(#1a1a1e,#f2f0ec);--mute:light-dark(#6b6670,#a5a1aa);--line:light-dark(#e7e1d8,#303036);--sand:light-dark(#efe8dc,#26262b)}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);padding:calc(env(safe-area-inset-top) + 14px) 16px 10px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
+h1{font:700 26px/1.1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.02em;flex:1;margin:0}
+h1 small{display:block;font-size:13px;font-weight:600;color:var(--red);letter-spacing:0;margin-top:3px}
+#date{border:0;background:none;color:var(--red);font:inherit;font-weight:600;padding:0;min-height:0;width:9em}
+#sync{font-size:13px;color:var(--mute);white-space:nowrap}
+.dot{background:#03c75a}.dot.off{background:#aab;opacity:1}
+main{max-width:640px;margin:0 auto;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}
+h2{font:700 20px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;margin:20px 2px 10px}
+.card,.cmp div,.info>div,.fig,.res li,.vl a{background:var(--card);border:1px solid var(--line)}
+.card{border-radius:16px;box-shadow:0 1px 2px #0001,0 4px 14px #0000000a}
+.cmp div.on{border-color:var(--red)}
+.fig{height:auto;aspect-ratio:4/3.4;border-radius:18px}
+.res{display:grid;gap:8px;margin:8px 0}.res li{border-radius:14px;padding:10px 12px}
+button,.btn{border:0;background:var(--sand);border-radius:10px}
+button.pri{background:var(--red);color:#fff}
+.opt{background:color-mix(in srgb,var(--sand) 70%,transparent);border:1.5px solid transparent}
+.sbox{position:sticky;top:calc(env(safe-area-inset-top) + 62px);z-index:3;background:var(--bg);padding:2px 0 10px}
+.sbox input{font-size:17px;padding:12px 14px 12px 40px;border-radius:14px;border:1px solid var(--line);background:var(--card) no-repeat 12px 50%/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23889' stroke-width='2.5'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");min-height:48px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tab{flex:1;max-width:160px;border:0;background:none;border-radius:0;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute);cursor:pointer;min-height:56px}
+.tab svg{width:26px;height:26px}.tab[aria-selected=true]{color:var(--red)}
+.toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:no-preference){.stop,.leg{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 @media(max-width:380px){.cmp strong{font-size:16px}.opts{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<header><div class="in">
-  <h1>오사카 당일치기</h1>
-  <div class="sub">
-    <span id="sync"><span class="dot"></span>이 아이폰에 자동 저장</span>
-    <label style="display:flex;align-items:center;gap:6px;white-space:nowrap">날짜 <input style="width:10em" type="text" id="date" inputmode="numeric" placeholder="12월 20일" aria-label="여행 날짜"></label>
+<header><div class="top"><h1>오사카 당일치기<small><input type="text" id="date" placeholder="여행 날짜" aria-label="여행 날짜"></small></h1><span id="sync"><span class="dot"></span>이 아이폰에 자동 저장</span></div></header>
+<main>
+<section id="v-plan">
+  <div id="inbox" class="card" style="margin-top:14px;border:2px solid var(--red)" hidden>
+    <b id="inmsg">배우자가 보낸 일정이 있어요.</b>
+    <div class="row" style="margin-top:8px"><button class="pri" id="inyes">이 일정으로 바꾸기</button><button id="inno">무시</button></div>
   </div>
-  <div class="tabs" role="tablist"><button role="tab" id="tab-plan" aria-selected="true">일정</button><button role="tab" id="tab-yt" aria-selected="false">유튜브</button></div>
-</div></header>
-
-<div class="wrap" id="plan">
   <div class="info">
     <div id="wx"><b>여행일 오사카 날씨 (12월 21일)</b><strong id="wxm">불러오는 중…</strong><div class="note" id="wxs"></div><div class="wd" id="wxd"></div></div>
     <div id="fx"><b>환율 · 100엔당 원</b><strong><input type="number" id="rate" inputmode="decimal" step="0.1" aria-label="100엔당 원">원</strong><div class="note" id="fxs"></div></div>
   </div>
   <div class="cmp" id="cmp" aria-live="polite"></div>
-  <div class="fig" id="fig"><svg id="map" role="img" aria-label="동선 지도"></svg></div>
-  <div class="legend"><span><i style="background:var(--metro)"></i>지하철·전철</span><span><i style="background:var(--taxi)"></i>택시</span><span><i style="background:var(--walk)"></i>도보</span><span id="kmtotal"></span></div>
-
   <div class="row" style="margin-top:12px">
     <button class="pri" id="opt">동선 최적화</button>
     <a class="btn" id="gall" target="_blank" rel="noopener">구글맵 전체 경로</a>
     <button id="allm">전부 대중교통</button>
     <button id="allt">전부 택시</button>
   </div>
-
-  <div id="inbox" class="card" style="margin-top:14px;border:2px solid var(--red)" hidden>
-    <b id="inmsg">배우자가 보낸 일정이 있어요.</b>
-    <div class="row" style="margin-top:8px"><button class="pri" id="inyes">이 일정으로 바꾸기</button><button id="inno">무시</button></div>
-  </div>
-  <h2>부부 공유</h2>
-  <p class="note" style="margin-top:-4px">계정 없이 링크로 주고받아요. 고친 사람이 “일정 보내기”를 누르고 카톡·문자로 보내면, 받은 사람이 링크를 열어 “이 일정으로 바꾸기”를 누르면 돼요.</p>
-  <div class="row"><button class="pri" id="send">일정 보내기</button><button id="copy">링크 복사</button></div>
-  <details><summary>받은 링크나 코드 붙여넣기</summary>
-    <div style="display:grid;gap:8px"><textarea id="paste" rows="3" style="font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)" placeholder="받은 링크 전체를 붙여넣으세요"></textarea><button id="imp">가져오기</button><p class="note" id="impmsg"></p></div>
-  </details>
 
   <h2>시간표</h2>
   <div class="ends">
@@ -130,11 +138,10 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;d
     <label style="grid-column:1/-1">도착 마감 (공항은 탑승 3시간 전 권장)<input type="time" id="dl"></label>
   </div>
   <ol class="tl" id="tl"></ol>
-
-  <div id="whyw" hidden><h2>왜 이렇게 짰는지</h2><div class="why" id="why"></div></div>
-
-  <h2 id="addh">장소 추가</h2>
-  <input type="search" id="q" placeholder="찜한 곳·명소 검색 (예: 스시, 라멘, 전망대)" aria-labelledby="addh" autocomplete="off">
+  <p class="note" style="margin-top:24px">시간·요금은 직선거리로 계산한 추정치예요. 지하철은 오사카 메트로 거리 요금(¥190~¥390), 택시는 기본 ¥600(1.2km) + 231m당 ¥100에 정체를 더해 셈하고, 22시~5시엔 2할 할증을 붙였어요. 지하철 요금은 2인 합계로 보여 드려요. 정확한 값은 각 구간의 구글맵 링크로 확인하세요.</p>
+</section>
+<section id="v-search" hidden>
+  <div class="sbox"><input type="search" id="q" aria-label="장소 검색" placeholder="찜한 곳·명소 검색 (예: 스시, 라멘, 전망대)" autocomplete="off"></div>
   <ul class="res" id="res"></ul>
   <div class="row" id="more"></div>
   <details>
@@ -146,15 +153,29 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;d
       <p class="note" id="mmsg">구글맵에서 장소를 연 뒤 주소창 링크(…/@34.66,135.50…)를 붙여넣거나, 지도를 길게 눌러 나온 좌표를 붙여넣으세요. 아이폰 공유 링크(maps.app.goo.gl)는 좌표가 없어 읽을 수 없어요.</p>
     </div>
   </details>
+</section>
+<section id="v-map" hidden>
+  <div class="fig" id="fig"><svg id="map" role="img" aria-label="동선 지도"></svg></div>
+  <div class="legend"><span><i style="background:var(--metro)"></i>지하철·전철</span><span><i style="background:var(--taxi)"></i>택시</span><span><i style="background:var(--walk)"></i>도보</span><span id="kmtotal"></span></div>
 
-  <p class="note" style="margin-top:24px">시간·요금은 직선거리로 계산한 추정치예요. 지하철은 오사카 메트로 거리 요금(¥190~¥390), 택시는 기본 ¥600(1.2km) + 231m당 ¥100에 정체를 더해 셈하고, 22시~5시엔 2할 할증을 붙였어요. 지하철 요금은 2인 합계로 보여 드려요. 정확한 값은 각 구간의 구글맵 링크로 확인하세요.</p>
-</div>
-<div class="wrap" id="yt" hidden>
+  </section>
+<section id="v-yt" hidden>
   <p class="note" style="margin-top:16px" id="ytn">최신 영상 목록을 불러오는 중…</p>
   <div id="ytLive"></div>
   <div id="ytStatic"><h2 style="font-size:18px;color:var(--mute)">추천 영상 (고정 목록)</h2>
   <h2>팬스타 페리 · 도착</h2><ul class="vl"><li><a href="https://www.youtube.com/watch?v=eDh1KVfn-_Q" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/eDh1KVfn-_Q/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>팬스타 크루즈페리 리뷰: 부산–오사카 외관·내부·가격 총정리</b></a></li><li><a href="https://www.youtube.com/watch?v=9y4Z93SEsHo" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/9y4Z93SEsHo/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>첫 손님으로 타본 부산-오사카 신상 크루즈 페리, 팬스타 미라클호</b></a></li><li><a href="https://www.youtube.com/watch?v=Uk46GHMwi5s" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/Uk46GHMwi5s/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>1등칸 크루즈페리 타고 19시간 부산에서 오사카 가보기</b></a></li><li><a href="https://www.youtube.com/watch?v=DxUt-QDThp0" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/DxUt-QDThp0/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>9900원 배타고 부산에서 오사카 19시간, 팬스타 페리 크루즈는 어떨까</b></a></li></ul><h2>당일치기 코스</h2><ul class="vl"><li><a href="https://www.youtube.com/watch?v=UcRWl71LMUc" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/UcRWl71LMUc/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>성공적인 오사카 당일치기 여행, 공항→시내 빠른 이동 꿀팁까지</b></a></li><li><a href="https://www.youtube.com/watch?v=LFKGLpRA54E" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/LFKGLpRA54E/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>오사카 당일치기 필승법 공유의 건</b></a></li></ul><h2>도톤보리 · 난바 맛집</h2><ul class="vl"><li><a href="https://www.youtube.com/watch?v=E_E-oeqkKjU" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/E_E-oeqkKjU/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>도톤보리 맛집에서 10끼 먹고 온 오사카 여행 브이로그</b></a></li><li><a href="https://www.youtube.com/watch?v=whw9XeMGYz0" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/whw9XeMGYz0/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>일본 오사카 난바 맛집 3곳 추천</b></a></li><li><a href="https://www.youtube.com/watch?v=Hvf3F2dHyII" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/Hvf3F2dHyII/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>오사카 여행 가이드: 쇼핑·맛집 / 도톤보리, 난바, 신사이바시</b></a></li><li><a href="https://www.youtube.com/watch?v=SgL9xJtwDpQ" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/SgL9xJtwDpQ/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>도톤보리 난바 맛집·쇼핑 구글맵 공유, 로바다야키, 편의점 먹방</b></a></li><li><a href="https://www.youtube.com/watch?v=g7qo54Eo8EU" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/g7qo54Eo8EU/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>오사카 도톤보리 맛집 7곳 모음 [정석편] (쇼츠)</b></a></li><li><a href="https://www.youtube.com/watch?v=qlE6E_Pxxqo" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/qlE6E_Pxxqo/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>네온이 춤추는 밤, 오사카 도톤보리 & 난바 밤거리</b></a></li></ul><h2>구로몬 시장</h2><ul class="vl"><li><a href="https://www.youtube.com/watch?v=SMaADIPlRu4" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/SMaADIPlRu4/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>구로몬시장 비싼 줄 알고 놀랐던 가성비 맛집</b></a></li><li><a href="https://www.youtube.com/watch?v=cwpgnNbFKuI" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/cwpgnNbFKuI/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>I Tried EVERYTHING at Kuromon Market (영어)</b></a></li></ul><h2>우메다 스카이빌딩</h2><ul class="vl"><li><a href="https://www.youtube.com/watch?v=jHz8OTo8QCY" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/jHz8OTo8QCY/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>낮에 가도 충분했다! 우메다 스카이빌딩 리얼 탐방 (주유패스 꿀팁)</b></a></li><li><a href="https://www.youtube.com/watch?v=hArKAjY5l8g" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/hArKAjY5l8g/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>낮에 가도 좋았던 우메다 공중정원 1분 구경</b></a></li><li><a href="https://www.youtube.com/watch?v=3YdR_OtgdeE" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/3YdR_OtgdeE/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>우메다 스카이빌딩 공중정원 전망대 야경 4K (일본어)</b></a></li></ul><h2>간사이공항 가는 길</h2><ul class="vl"><li><a href="https://www.youtube.com/watch?v=qqw9jAk8mVM" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/qqw9jAk8mVM/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>오사카→간사이공항 쉬운 방법으로 쾌적하게 가기</b></a></li><li><a href="https://www.youtube.com/watch?v=-91F8-al8IY" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/-91F8-al8IY/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>간사이 공항↔난바역 총정리 (요금, 예매까지)</b></a></li><li><a href="https://www.youtube.com/watch?v=0lpPyfijicw" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/0lpPyfijicw/mqdefault.jpg" onerror="this.remove()">유튜브</span><b>간사이공항↔난바역 최단시간으로 가는 방법</b></a></li></ul></div>
-</div>
+</section>
+<section id="v-share" hidden>
+  <h2>부부 공유</h2>
+  <p class="note" style="margin-top:-4px">계정 없이 링크로 주고받아요. 고친 사람이 “일정 보내기”를 누르고 카톡·문자로 보내면, 받은 사람이 링크를 열어 “이 일정으로 바꾸기”를 누르면 돼요.</p>
+  <div class="row"><button class="pri" id="send">일정 보내기</button><button id="copy">링크 복사</button></div>
+  <details><summary>받은 링크나 코드 붙여넣기</summary>
+    <div style="display:grid;gap:8px"><textarea id="paste" rows="3" style="font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)" placeholder="받은 링크 전체를 붙여넣으세요"></textarea><button id="imp">가져오기</button><p class="note" id="impmsg"></p></div>
+  </details>
+
+</section>
+</main>
+<nav role="tablist"><button class="tab" role="tab" data-v="plan" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h4"/></svg>일정</button><button class="tab" role="tab" data-v="search" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>검색</button><button class="tab" role="tab" data-v="map" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>지도</button><button class="tab" role="tab" data-v="yt" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>영상</button><button class="tab" role="tab" data-v="share" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>공유</button></nav>
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">되돌리기</button></div>
 
 <script>
@@ -270,7 +291,7 @@ const toMin=s=>{const[h,m]=(s||'10:00').split(':').map(Number);return h*60+(m||0
 
 function render(){
   const P=plan(),stays=S.places.reduce((s,p)=>s+(+p.stay||0),0);
-  const end=toMin(S.t0)+P.tot.min+stays;
+  const end=P.arr.length?P.arr[P.arr.length-1]:toMin(S.t0)+stays;
   const box=(lab,o,on)=>`<div class="${on?'on':''}"><b>${lab}</b><strong>${won(o.cost)}</strong><span>${krw(o.cost)}</span><span>이동 ${hm(o.min)}</span></div>`;
   const modes=new Set(P.legs.map(l=>l.c.mode==='walk'?'metro':l.c.mode));
   $('cmp').innerHTML=box('지금 계획',P.tot,true)+box('전부 대중교통 (2인)',P.allM,false)+box('전부 택시',P.allT,false);
@@ -293,7 +314,6 @@ function render(){
   });
   if(!S.places.length)h+=`<li class="empty">아직 장소가 없어요. 아래에서 검색해 추가하세요.</li>`;
   $('tl').innerHTML=h;
-  $('whyw').hidden=!S.why;$('why').innerHTML=(S.why||'').split(/\n+/).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('');
   drawMap(P);search();
 }
 
@@ -418,8 +438,8 @@ async function loadYt(){
   }catch(e){$('ytn').textContent='최신 목록을 불러오지 못해 고정 목록을 보여드려요. 인터넷 연결을 확인해 주세요.';$('ytStatic').hidden=false}
 }
 
-function tab(n){$('plan').hidden=n!=='plan';$('yt').hidden=n!=='yt';$('tab-plan').setAttribute('aria-selected',n==='plan');$('tab-yt').setAttribute('aria-selected',n==='yt');window.scrollTo(0,0);if(n==='plan')drawMap(plan());if(n==='yt')loadYt()}
-$('tab-plan').onclick=()=>tab('plan');$('tab-yt').onclick=()=>tab('yt');
+let view='plan';function tab(n){view=n;for(const v of ["plan", "search", "map", "yt", "share"])$('v-'+v).hidden=v!==n;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===n));window.scrollTo(0,0);if(n==='map')drawMap(plan());if(n==='yt'&&typeof loadYt==='function')loadYt()}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)tab(b.dataset.v)});
 showFx();loadFx();loadWx();
 }
 </script>

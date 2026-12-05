@@ -79,6 +79,7 @@ ol.tl{list-style:none;margin:16px 0 0;padding:0}
 .tabs{display:flex;gap:6px;margin-top:14px}.tabs button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);flex:1}.tabs button[aria-selected=true]{background:#fff;color:var(--red);border-color:#fff}.vl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.vl a{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border-radius:12px;padding:8px;min-height:44px}.vl .th{width:128px;aspect-ratio:16/9;border-radius:8px;background:var(--line) center/cover;display:grid;place-items:center;color:var(--mute);font-size:12px;overflow:hidden}.vl .th img{width:100%;height:100%;object-fit:cover}.vl b{font-weight:600;font-size:15px;line-height:1.35}
 .memo{font-size:14px;background:var(--bg);border-radius:8px;padding:6px 8px;margin:0 0 8px;line-height:1.45}.fix{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-bottom:8px}.fix input{width:auto;min-height:36px;font-size:16px}.why{background:var(--card);border-radius:14px;padding:4px 14px 10px}.why p{margin:10px 0}
 .gm{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3.8;background:var(--card)}.gm iframe{width:100%;height:100%;border:0;display:block}#gml li{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:52px}#gml li.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}#gml b{flex:1;font-size:15px;font-weight:600}#gml small{display:block;font-weight:400;color:var(--mute);font-size:13px}#gml .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}#gml .k.l{background:var(--sand);color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:0 12px;font-size:14px;font-weight:600;min-height:36px;white-space:nowrap}.chips button span{color:var(--mute);font-weight:400;font-size:12px}.chips button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}.chips button[aria-pressed=true] span{color:#fff}.cat{font-size:12px;font-weight:600;color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);border-radius:6px;padding:1px 7px;white-space:nowrap;margin-left:4px}
 details{margin-top:12px}
 /* 부산 앱과 같은 iOS 느낌: 시스템 글꼴, 반투명 상단바, 하단 탭바 */
 :root{--bg:light-dark(#f6f3ee,#121214);--card:light-dark(#ffffff,#1e1e22);--ink:light-dark(#1a1a1e,#f2f0ec);--mute:light-dark(#6b6670,#a5a1aa);--line:light-dark(#e7e1d8,#303036);--sand:light-dark(#efe8dc,#26262b)}
@@ -142,7 +143,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   <p class="note" style="margin-top:24px">시간·요금은 직선거리로 계산한 추정치예요. 지하철은 오사카 메트로 거리 요금(¥190~¥390), 택시는 기본 ¥600(1.2km) + 231m당 ¥100에 정체를 더해 셈하고, 22시~5시엔 2할 할증을 붙였어요. 지하철 요금은 2인 합계로 보여 드려요. 정확한 값은 각 구간의 구글맵 링크로 확인하세요.</p>
 </section>
 <section id="v-search" hidden>
-  <div class="sbox"><input type="search" id="q" aria-label="장소 검색" placeholder="찜한 곳·명소 검색 (예: 스시, 라멘, 전망대)" autocomplete="off"></div>
+  <div class="sbox"><input type="search" id="q" aria-label="장소 검색" placeholder="찜한 곳·명소 검색 (예: 스시, 라멘, 전망대)" autocomplete="off"><div class="chips" id="chips"></div></div>
   <ul class="res" id="res"></ul>
   <div class="row" id="more"></div>
   <details>
@@ -390,16 +391,29 @@ $('date').onchange=e=>commit(()=>S.date=e.target.value.slice(0,30));
 function addPlace(p){if(S.places.length>=20){toast('최대 20곳까지 넣을 수 있어요');return}
   commit(()=>S.places.push({id:uid(),name:p.name.slice(0,40),q:(p.q||'').slice(0,60),lat:+p.lat,lng:+p.lng,tag:(p.tag||'').slice(0,40),stay:p.stay??60,leg:'auto',ai:!!p.ai}),`${p.name} 추가했어요 · 동선 최적화를 눌러 보세요`)}
 let aiRes=[];
+const CATS=['전체','찜한 곳','스시','라멘·면','오코노미야키·타코야키','고기·튀김','카페·디저트','관광','쇼핑','숙소','이동'];
+function catOf(c){const t=(c.tag||'')+' '+c.name;
+  if(/스시|초밥/.test(t))return '스시';if(/라멘|우동|소바|국수/.test(t))return '라멘·면';
+  if(/오코노미|타코야키/.test(t))return '오코노미야키·타코야키';
+  if(/규카츠|쿠시카츠|로스트비프|야키니쿠|장어|로바타|꼬치|고기|이자카야|음식점/.test(t))return '고기·튀김';
+  if(/카페|디저트|간식|빵|팬케이크/.test(t))return '카페·디저트';
+  if(/숙소|호텔/.test(t))return '숙소';if(/역|공항|이동|항구/.test(c.tag||'')||/역$|공항/.test(c.name))return '이동';
+  if(/쇼핑|상점가|백화점|패션|편집숍|전자|몰/.test(t))return '쇼핑';return '관광'}
+let scat='전체';
+function renderChips(){const n=k=>[...MY,...CAT].filter(c=>k==='전체'||(k==='찜한 곳'?c.mine:catOf(c)===k)).length;
+  $('chips').innerHTML=CATS.map(k=>`<button data-c="${k}" aria-pressed="${k===scat}">${k} <span>${n(k)}</span></button>`).join('')}
+
 function search(){
   const q=$('q').value.trim().toLowerCase(),have=new Set(S.places.map(p=>p.q));
-  const mine=MY.filter(c=>!have.has(c.q)&&(!q||(c.name+c.q+c.tag).toLowerCase().includes(q)));const list=[...mine,...CAT.filter(c=>!have.has(c.q)&&(!q||(c.name+c.q+c.tag).toLowerCase().includes(q))).slice(0,q?12:0)];
+  const ok=c=>!have.has(c.q)&&(scat==='전체'||(scat==='찜한 곳'?c.mine:catOf(c)===scat))&&(!q||(c.name+c.q+c.tag+catOf(c)).toLowerCase().includes(q));const list=[...MY.filter(ok),...CAT.filter(c=>!c.mine).filter(ok)];
   const all=[...aiRes.filter(c=>!have.has(c.q)),...list];
-  $('res').innerHTML=all.map((c,i)=>`<li><div><b>${esc(c.name)}</b><small>${c.mine?'찜한 곳 · ':''}${esc(c.tag)}</small></div><div class="tools"><a class="btn" href="${gPlace(c)}" target="_blank" rel="noopener">지도</a><button data-i="${i}">추가</button></div></li>`).join('')||`<li class="note">목록에 없어요. 구글맵에서 찾은 뒤 아래 “직접 추가”로 넣어 주세요.</li>`;
+  $('res').innerHTML=all.map((c,i)=>`<li><div><b>${esc(c.name)}</b><span class="cat">${esc(catOf(c))}</span><small>${c.mine?'찜한 곳 · ':''}${esc(c.tag)}</small></div><div class="tools"><a class="btn" href="${gPlace(c)}" target="_blank" rel="noopener">지도</a><button data-i="${i}">추가</button></div></li>`).join('')||`<li class="note">목록에 없어요. 구글맵에서 찾은 뒤 아래 “직접 추가”로 넣어 주세요.</li>`;
   $('res').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){addPlace(all[+b.dataset.i]);if(all[+b.dataset.i].ai)aiRes=aiRes.filter(x=>x!==all[+b.dataset.i]);}};
   $('more').innerHTML=(q?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent($('q').value.trim()+' 大阪')}">구글맵에서 검색</a>`:'');
   
 }
 $('q').addEventListener('input',()=>{aiRes=[];search()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;scat=b.dataset.c;renderChips();search()});renderChips();
 function parsePos(s){let m=s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{2,3}\.\d+)/);return m?{lat:+m[1],lng:+m[2]}:null}
 $('madd').onclick=()=>{const name=$('mname').value.trim(),pos=parsePos($('mpos').value);
   if(!name){$('mmsg').textContent='장소 이름을 적어 주세요.';return}

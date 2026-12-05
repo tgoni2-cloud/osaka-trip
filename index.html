@@ -441,7 +441,7 @@ async function loadYt(){
   try{const j=await getJSON('videos.json?t='+Date.now());if(!j||!Array.isArray(j.groups)||!j.groups.length)throw 0;
     ytLoaded=Date.now();
     $('ytLive').innerHTML=j.groups.map(g=>`<h2>${esc(g.name)}</h2><ul class="vl">`+(g.items||[]).filter(v=>/^[\w-]{11}$/.test(v.id)).map(v=>`<li><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" onerror="this.remove()">유튜브</span><span><b>${esc(v.title)}</b><small class="note" style="display:block">${esc([v.channel,v.date,fmtDur(+v.dur||0),fmtV(+v.views||0)].filter(Boolean).join(' · '))}</small></span></a></li>`).join('')+'</ul>').join('');
-    $('ytn').textContent=`${esc(j.updated)} 기준 최신 영상이에요. 4시간마다 새로 모으고, 탭을 열 때마다 최신 목록을 불러와요.`;
+    $('ytn').textContent=`${esc(j.updated)} 기준 최신 영상이에요. 매일 아침 새로 모으고, 탭을 열 때마다 최신 목록을 불러와요.`;
     $('ytStatic').hidden=true;
   }catch(e){$('ytn').textContent='최신 목록을 불러오지 못해 고정 목록을 보여드려요. 인터넷 연결을 확인해 주세요.';$('ytStatic').hidden=false}
 }

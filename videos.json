@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 07:27",
+ "updated": "2026-12-13 07:30",
  "source": "yt-dlp",
  "groups": [
   {
@@ -7,12 +7,20 @@
    "query": "오사카 여행 브이로그",
    "items": [
     {
-     "id": "RoRFc0JyySI",
-     "title": "일본 오사카 여행, 5박 6일 브이로그! 도톤보리, 난바, 미도스지, 우메다, 파티나 오사카 호캉스",
-     "channel": "나나앤유",
+     "id": "8Emw3jpdb9c",
+     "title": "일본 오사카🇯🇵 먹는 재미가 미쳤다🍣 (구글맵 공유) 야키니쿠·돈테키·이자카야·스시·말차 파르페·킷사텐 | 공중정원 전망대·리버크루즈·주유패스 오사카 여행 브이로그",
+     "channel": "리온온 Rion On",
      "date": "",
-     "dur": 963,
-     "views": 6498
+     "dur": 1215,
+     "views": 6417
+    },
+    {
+     "id": "dbEVKcZNAGE",
+     "title": "🇯🇵 vlog. 역대급 엔저일때 나는 오사카 가는 선택을 해버려",
+     "channel": "아는빈 aneunbn",
+     "date": "",
+     "dur": 1817,
+     "views": 11176
     },
     {
      "id": "DK0XrbsnXUo",
@@ -20,39 +28,15 @@
      "channel": "또 떠나는 남자 ddoddunam",
      "date": "",
      "dur": 1396,
-     "views": 1555568
+     "views": 1562394
     },
     {
-     "id": "ZwjijvlIzTo",
-     "title": "혼자 떠난 오사카 여행 vlog 최신 현지인 스팟, 신상 포차거리, 쇼핑 코스 풉니다",
-     "channel": "윤티피",
+     "id": "jiBxhqik0cg",
+     "title": "나혼자 오사카 여행vlog😎오사카에서 제일 좋았던 곳(우메다,숙소, 최애이자까야, 인생우동, 일본에서 제일 긴 시장) 일본 오사카 교토 여행vlog4",
+     "channel": "sookoh 수코",
      "date": "",
-     "dur": 1487,
-     "views": 191075
-    },
-    {
-     "id": "GUZfcUGl-20",
-     "title": "🇯🇵 Osaka vlog. 나혼자 오사카 여행 브이로그 .⋆˚ 최고의 2박 3일✨ 흔하지 않은 느좋 코스로 모십니다 ⭑",
-     "channel": "조몌 zome",
-     "date": "",
-     "dur": 2110,
-     "views": 57524
-    },
-    {
-     "id": "gIB_j6PVMIY",
-     "title": "퇴사하고 오사카로 떠나다 ep.1🇯🇵 | 오사카 3박4일 | 글리코상 바2바2 | GAP, 호카, GU 쇼핑🛍️ | 그냥 먹방 여행🍣 | 난바 우메다 투어",
-     "channel": "서주 Seoju",
-     "date": "",
-     "dur": 789,
-     "views": 8487
-    },
-    {
-     "id": "rx38B5BaWrc",
-     "title": "왔다 매달 일본가는 미친사람..🫡3박4일 오사카여행. 유니버셜, 고베까지 빡세지만 도파민 터지는 여행",
-     "channel": "해시킴",
-     "date": "",
-     "dur": 3376,
-     "views": 191997
+     "dur": 1425,
+     "views": 99006
     },
     {
      "id": "YvJY9WtcbM0",
@@ -60,15 +44,31 @@
      "channel": "이키ikki",
      "date": "",
      "dur": 1232,
-     "views": 52149
+     "views": 52256
     },
     {
-     "id": "jq5pM8EAUf8",
-     "title": "엄마랑 덕질하기🍊오사카 토벌여행 • 1일차 고베 덕질 투어 • 오타쿠브이로그 • 눈물의 쟈지푸딩,,",
-     "channel": "유자카와",
+     "id": "ZwjijvlIzTo",
+     "title": "혼자 떠난 오사카 여행 vlog 최신 현지인 스팟, 신상 포차거리, 쇼핑 코스 풉니다",
+     "channel": "윤티피",
      "date": "",
-     "dur": 1298,
-     "views": 605
+     "dur": 1487,
+     "views": 192803
+    },
+    {
+     "id": "XoOWzPgdmkQ",
+     "title": "오사카 여행 전 필수시청! 오사카 핵심 요약 완벽 가이드 [맛집, 숙소추천, 가볼만한곳, 주유패스, 공항에서시내가는법, 일본여행]",
+     "channel": "타이거투어 - 나만 알기 아까운 여행정보",
+     "date": "",
+     "dur": 876,
+     "views": 1184433
+    },
+    {
+     "id": "CwQ3rjxvO0Q",
+     "title": "2026 도쿄 일루미네이션 최신정보 🎄 진~짜 이대로 가세요 ( 롯폰기힐스 · 에비스가든 플레이스 · 요우미랜드 · 마루노우치 · 미드타운 · 크리스마스 마켓 )",
+     "channel": "치하루 Chiharu",
+     "date": "",
+     "dur": 2505,
+     "views": 20601
     }
    ]
   },
@@ -77,20 +77,12 @@
    "query": "오사카 당일치기",
    "items": [
     {
-     "id": "LFKGLpRA54E",
-     "title": "[공유] 오사카 당일치기 필승법 공유의 건",
-     "channel": "복진",
+     "id": "XyxYxq99KRU",
+     "title": "🇯🇵 나 혼자 오사카 당일치기로 다녀오기(중국인 사라진 오사카 근황..)",
+     "channel": "쏘이Soy The World",
      "date": "",
-     "dur": 862,
-     "views": 4528
-    },
-    {
-     "id": "v8jxbtf_GiY",
-     "title": "무수면 오사카 당일치기 브이로그",
-     "channel": "만빈",
-     "date": "",
-     "dur": 1117,
-     "views": 94372
+     "dur": 1210,
+     "views": 248435
     },
     {
      "id": "mlyqBDUrJk0",
@@ -98,39 +90,15 @@
      "channel": "ssim_ddol",
      "date": "",
      "dur": 1432,
-     "views": 6242
+     "views": 6252
     },
     {
-     "id": "2xrA2SQVUs4",
-     "title": "진짜 말도 안되는 스케줄로 나혼자 오사카 당일치기 여행(오사카맛집/오사카쇼핑/헤어어레인지/유니버셜스튜디오/구글맵첨부)",
-     "channel": "좋은희Joeunhee",
+     "id": "rwXKTnKIvpw",
+     "title": "승무원이 추천하는 오사카 당일치기 코스 (킹받주의)",
+     "channel": "에어부산",
      "date": "",
-     "dur": 2832,
-     "views": 256440
-    },
-    {
-     "id": "k1O8xWu5YsE",
-     "title": "마운자로 사러 혼자 오사카 당일치기 (스시자로,몽벨카드지갑,스탠다드프로덕트보냉백, 2026년11월)",
-     "channel": "바나만 VLOG",
-     "date": "",
-     "dur": 476,
-     "views": 67712
-    },
-    {
-     "id": "5kg_8Ho3dXE",
-     "title": "오사카 당일치기 여행 할만 합니다! [오사카 여행]",
-     "channel": "직장인이씨",
-     "date": "",
-     "dur": 1878,
-     "views": 4632
-    },
-    {
-     "id": "MMWt5M874A0",
-     "title": "취뽀 후 떠난 나혼자 오사카(+최애 도시 고베 당일치기🚋) | 계획 없이 여유롭게 걷고 머무르며 먹어봄♡ -1-",
-     "channel": "샘잉",
-     "date": "",
-     "dur": 2671,
-     "views": 16
+     "dur": 338,
+     "views": 77946
     },
     {
      "id": "rwnX6D-EKSM",
@@ -138,7 +106,39 @@
      "channel": "Nyun",
      "date": "",
      "dur": 1036,
-     "views": 1904
+     "views": 1908
+    },
+    {
+     "id": "2xrA2SQVUs4",
+     "title": "진짜 말도 안되는 스케줄로 나혼자 오사카 당일치기 여행(오사카맛집/오사카쇼핑/헤어어레인지/유니버셜스튜디오/구글맵첨부)",
+     "channel": "좋은희Joeunhee",
+     "date": "",
+     "dur": 2832,
+     "views": 256832
+    },
+    {
+     "id": "LFKGLpRA54E",
+     "title": "[공유] 오사카 당일치기 필승법 공유의 건",
+     "channel": "복진",
+     "date": "",
+     "dur": 862,
+     "views": 4544
+    },
+    {
+     "id": "aakWrduZshQ",
+     "title": "오사카 당일치기 가능할까? 하루 만에 일본 다녀왔습니다",
+     "channel": "찍먹여행",
+     "date": "",
+     "dur": 1250,
+     "views": 4788
+    },
+    {
+     "id": "v8jxbtf_GiY",
+     "title": "무수면 오사카 당일치기 브이로그",
+     "channel": "만빈",
+     "date": "",
+     "dur": 1117,
+     "views": 94492
     }
    ]
   },
@@ -152,23 +152,15 @@
      "channel": "매주 떠나는 호캉스",
      "date": "",
      "dur": 887,
-     "views": 108652
+     "views": 109150
     },
     {
-     "id": "IQWHimZKSBA",
-     "title": "40년차 오사카 교포가 알려주는 오사카맛집! 도톤보리맛집 정리 - EP1 보테쥬 잇치치",
-     "channel": "오늘식탁  - Today Table",
+     "id": "xD6LbgYcFLw",
+     "title": "오사카 난바맛집 모음(도톤보리 난바 덴덴타운맛집 모음)",
+     "channel": "윤모찌 오사카 사는 남자ユンモチ",
      "date": "",
-     "dur": 998,
-     "views": 209989
-    },
-    {
-     "id": "PT2cm33sxWo",
-     "title": "(현직 가이드 추천) 오사카 도톤보리에서 꼭 가봐야할 맛집 베스트 6",
-     "channel": "비행기 1400번 탄 남자 난짱 l 일본 패키지  ",
-     "date": "",
-     "dur": 301,
-     "views": 1377
+     "dur": 1121,
+     "views": 48567
     },
     {
      "id": "5Sxfq3n-EIQ",
@@ -176,7 +168,7 @@
      "channel": "오사카에사는사람들TV",
      "date": "",
      "dur": 752,
-     "views": 2528082
+     "views": 2529370
     },
     {
      "id": "Rccxu0kdpCc",
@@ -184,31 +176,39 @@
      "channel": "최술진",
      "date": "",
      "dur": 1360,
-     "views": 54067
+     "views": 54107
     },
     {
-     "id": "F3nobxkIv8Y",
-     "title": "오사카 여행 가면 꼭 먹어야 할 음식 10 🇯🇵 현지 맛집까지 완벽 정리",
-     "channel": "완행록 - 직장인 여행가의 세상 나들이",
+     "id": "IQWHimZKSBA",
+     "title": "40년차 오사카 교포가 알려주는 오사카맛집! 도톤보리맛집 정리 - EP1 보테쥬 잇치치",
+     "channel": "오늘식탁  - Today Table",
      "date": "",
-     "dur": 1018,
-     "views": 115016
+     "dur": 998,
+     "views": 211120
     },
     {
-     "id": "uD0t_HXO02A",
-     "title": "오사카 도톤보리 맛집 베스트 | 일본맛집여행 | 미친 2kg 거대 스테이크 | 미슐랭 오코노미야끼",
-     "channel": "용티의 푸드트립",
+     "id": "loQlehKB_PE",
+     "title": "[오사카여행]도톤보리,구로몬시장,난바,난바파크스 2026년 9월 최신판! 오사카는 어딜 들어가도 맛있습니다! #오사카 #오사카여행 #일본여행",
+     "channel": "팔공테레비",
      "date": "",
-     "dur": 302,
-     "views": 106431
+     "dur": 614,
+     "views": 9886
     },
     {
-     "id": "j-eydJ5_Ceo",
-     "title": "3박 4일 오사카 여행 🇯🇵 도톤보리 맛집부터 기타하마 카페까지 난바 하루 코스 (구글맵 공유)",
-     "channel": "레코 reco",
+     "id": "PT2cm33sxWo",
+     "title": "(현직 가이드 추천) 오사카 도톤보리에서 꼭 가봐야할 맛집 베스트 6",
+     "channel": "비행기 1400번 탄 남자 난짱 l 일본 패키지  ",
      "date": "",
-     "dur": 1026,
-     "views": 20371
+     "dur": 301,
+     "views": 1397
+    },
+    {
+     "id": "J1jUm4x2EmU",
+     "title": "일본 현지인보다 맛집 더 많이 아는 식신 정준하의 오사카 또간집",
+     "channel": "정준하하하",
+     "date": "",
+     "dur": 677,
+     "views": 339766
     }
    ]
   },
@@ -217,36 +217,12 @@
    "query": "오사카 스시 맛집",
    "items": [
     {
-     "id": "JPQ-SUYfmRk",
-     "title": "[여행공부 - 오사카] 홍진경이 처음 공개하는 오사카 구석구석 골목 찐맛집 최초공개(마마 어워즈)",
-     "channel": "공부왕찐천재 홍진경",
+     "id": "8v8pzJcIBGk",
+     "title": "🇯🇵 요새핫한 오사카 맛집 6곳+꿀팁ㅣ안원잘부 리센느 미나미 추천 가정식, 네기마요, 우오신 거대초밥, 이즈모 장어덮밥, 가성비 초밥 사카에스시 + 간사이 말고 고베공항(UKB)",
+     "channel": "따지앙",
      "date": "",
-     "dur": 1346,
-     "views": 851610
-    },
-    {
-     "id": "NL45YJBwDj8",
-     "title": "일본 오사카 맛집 추천🌟 현지인 맛집부터 또간집 1등까지🤤 맛있다는 건 다~ 먹고 왔습니다",
-     "channel": "민경장군",
-     "date": "",
-     "dur": 1125,
-     "views": 261305
-    },
-    {
-     "id": "jVj1vqI4Bls",
-     "title": "[🇯🇵오사카 브이로그] 식비만 300만원 쓰고 온 먹부림 여행 | 제대로 된 오사카 맛집 🍙🥢 | 구글 4.9점 으로 모십니다 | 보다가 체해도 몰라요 👻|",
-     "channel": "남만득 nammandeur",
-     "date": "",
-     "dur": 2724,
-     "views": 268424
-    },
-    {
-     "id": "esrOip_N0po",
-     "title": "돈 아깝게 오마카세 가지 마세요❌ 일본 스시 체인 추천 (스시로/쿠라스시/하마스시 솔직비교)",
-     "channel": "세오의 일본살이",
-     "date": "",
-     "dur": 639,
-     "views": 285295
+     "dur": 893,
+     "views": 20343
     },
     {
      "id": "GbU38vJxVJM",
@@ -254,15 +230,39 @@
      "channel": "돈디 Dondi",
      "date": "",
      "dur": 242,
-     "views": 1772
+     "views": 1818
     },
     {
-     "id": "-7lDvYv3HaM",
-     "title": "초밥은 ??초 안에 안 먹으면 큰 실례라구요?!",
-     "channel": "오사카에사는사람들TV",
+     "id": "JPQ-SUYfmRk",
+     "title": "[여행공부 - 오사카] 홍진경이 처음 공개하는 오사카 구석구석 골목 찐맛집 최초공개(마마 어워즈)",
+     "channel": "공부왕찐천재 홍진경",
      "date": "",
-     "dur": 1161,
-     "views": 547563
+     "dur": 1346,
+     "views": 852132
+    },
+    {
+     "id": "esrOip_N0po",
+     "title": "돈 아깝게 오마카세 가지 마세요❌ 일본 스시 체인 추천 (스시로/쿠라스시/하마스시 솔직비교)",
+     "channel": "세오의 일본살이",
+     "date": "",
+     "dur": 639,
+     "views": 286143
+    },
+    {
+     "id": "cg0WRp_ANs4",
+     "title": "9번째 오사카여행 🇯🇵 구글평점 4.9점 맛집 투어/모든 다 예약하는 파워 J / 구글맵 더보기📝 ",
+     "channel": "수미마셍 (수미쏭)",
+     "date": "",
+     "dur": 1692,
+     "views": 113796
+    },
+    {
+     "id": "NL45YJBwDj8",
+     "title": "일본 오사카 맛집 추천🌟 현지인 맛집부터 또간집 1등까지🤤 맛있다는 건 다~ 먹고 왔습니다",
+     "channel": "민경장군",
+     "date": "",
+     "dur": 1125,
+     "views": 262015
     },
     {
      "id": "Hm-ZWb_qXAc",
@@ -270,15 +270,15 @@
      "channel": "타이거투어 - 나만 알기 아까운 여행정보",
      "date": "",
      "dur": 697,
-     "views": 145172
+     "views": 145867
     },
     {
-     "id": "TAojc0vXaDc",
-     "title": "[일본 오사카] 오사카 도톤보리 맛있는 초밥집을 맛 보다",
-     "channel": "맛사랑Matsarang",
+     "id": "-7lDvYv3HaM",
+     "title": "초밥은 ??초 안에 안 먹으면 큰 실례라구요?!",
+     "channel": "오사카에사는사람들TV",
      "date": "",
-     "dur": 100,
-     "views": 25669
+     "dur": 1161,
+     "views": 547673
     }
    ]
   },
@@ -289,66 +289,66 @@
     {
      "id": "ogEN_pJtS7k",
      "title": "오사카의 주방 구로몬시장, 그리고 구시가지 신세계? : 오사카 구로몬시장, 신세카이, 통천각 [2023일본-31, 오사카]",
-     "channel": "미스터모 여행일기장 (Mr. Mo Travel Diary)",
+     "channel": "",
      "date": "",
      "dur": 1397,
-     "views": 484
+     "views": null
     },
     {
      "id": "2mZcV9CcHf0",
      "title": "🇯🇵 구글맵 공유🌏 오사카 중앙시장 가성비 스시집, 신세카이 현지인 추천 쿠시카츠 맛집, 시텐노지, 야사카신사, 쿠로몬시장, 미슐랭 빕구루망 맛집|오사카 봄 여행  EP2",
-     "channel": "라라부부 LALA TRAVEL",
+     "channel": "",
      "date": "",
      "dur": 2079,
-     "views": 25067
-    },
-    {
-     "id": "Xgc5x64E5V4",
-     "title": "2026 최신! 오사카에서 이대로만 드세요! 도톤보리 쿠로몬 시장 맛집 투어 성공 확률 100% !",
-     "channel": "몽키트립",
-     "date": "",
-     "dur": 769,
-     "views": 1734
-    },
-    {
-     "id": "DyQhPxt5pe0",
-     "title": "나 혼자 오사카 여행 2탄 | 오사카성 | 신세카이 | 쿠로몬시장 | 오코노미야끼 | 오사카 맛집 |",
-     "channel": "명디니",
-     "date": "",
-     "dur": 915,
-     "views": 164
-    },
-    {
-     "id": "qHJmNsq5HA0",
-     "title": "오사카여행 필수코스, 구로몬시장~콜라겐 그리고 칼시장,그릇시장?!난바아사까신사 사자상,신새까이 여행",
-     "channel": "다정한두발자국(GentleTwoFootsteps)",
-     "date": "",
-     "dur": 3486,
-     "views": 1507
-    },
-    {
-     "id": "AWI4ug_LAFg",
-     "title": "오사카! 구로몬시장! 3박4일 제대로 만취했습니다!",
-     "channel": "택제이",
-     "date": "",
-     "dur": 2140,
-     "views": 31885
+     "views": null
     },
     {
      "id": "EQOdfPPl31Y",
      "title": "현지인들도 인정하는 쿠로몬 시장 4대째 운영중인 마구로 집! 또 가고 싶은  쿠로몬 시장 카이센동 4곳",
-     "channel": "오사카아줌마",
+     "channel": "",
      "date": "",
      "dur": 163,
-     "views": 10016
+     "views": null
     },
     {
-     "id": "X29LCjC3C5w",
-     "title": "(4) 오사카 여행(구로몬/신세카이)",
-     "channel": "관영이 은퇴 티비",
+     "id": "pJx6j8baBlY",
+     "title": "아직도 ‘유니버셜’만 찍고 오는거 아니죠? 최신 오사카 3일 여행 | 남들 안 가는 숨은 골목, 카페, 인생 맛집 구글맵 공유 ᯓ★",
+     "channel": "",
      "date": "",
-     "dur": 373,
-     "views": 371
+     "dur": 2201,
+     "views": null
+    },
+    {
+     "id": "qHJmNsq5HA0",
+     "title": "오사카여행 필수코스, 구로몬시장~콜라겐 그리고 칼시장,그릇시장?!난바아사까신사 사자상,신새까이 여행",
+     "channel": "",
+     "date": "",
+     "dur": 3486,
+     "views": null
+    },
+    {
+     "id": "Xgc5x64E5V4",
+     "title": "2026 최신! 오사카에서 이대로만 드세요! 도톤보리 쿠로몬 시장 맛집 투어 성공 확률 100% !",
+     "channel": "",
+     "date": "",
+     "dur": 769,
+     "views": null
+    },
+    {
+     "id": "dFGrpzbg0Tk",
+     "title": "오사카 여행｜난바 호텔부터 구로몬시장·신세카이까지",
+     "channel": "",
+     "date": "",
+     "dur": 975,
+     "views": null
+    },
+    {
+     "id": "bzee5EDgt1w",
+     "title": "오사카 여행 필수코스! 쿠로몬시장 먹방 1탄 (+돈키호테보다 저렴한 숨은 가게) #오사카여행 #일본여행 #오사카맛집",
+     "channel": "",
+     "date": "",
+     "dur": 485,
+     "views": null
     }
    ]
   },
@@ -359,66 +359,66 @@
     {
      "id": "y9tNbUrdyeE",
      "title": "오사카 우메다의 후회없는 맛집",
-     "channel": "3분여행",
+     "channel": "",
      "date": "",
      "dur": 392,
-     "views": 160489
-    },
-    {
-     "id": "SR94Lzf8_sM",
-     "title": "🇯🇵 오사카 ep.2🐷 우메다 찐맛집 대방출+교토 자유여행🌿(주유패스/한큐패스 관광 코스 추천)",
-     "channel": "최술진",
-     "date": "",
-     "dur": 2317,
-     "views": 113098
-    },
-    {
-     "id": "euZVBmoXV_Y",
-     "title": "한국인 한번도 안 만난 오사카 맛집 10선 ㅣ 다시 가고싶은 우메다 맛집",
-     "channel": "소미얌 somiyam",
-     "date": "",
-     "dur": 1637,
-     "views": 4119
+     "views": null
     },
     {
      "id": "oylkuM70Ek4",
      "title": "🇯🇵오사카여행ep.02 오사카 우메다 한큐백화점 맛집부터 크리스마스 마켓&대형 오로라 트리 공연까지🎄(동양정, 오사카 유명 디저트, kyk돈카츠✨)",
-     "channel": "어디가율 Travelyul",
+     "channel": "",
      "date": "",
      "dur": 1135,
-     "views": 18467
-    },
-    {
-     "id": "UN-5jCde5sk",
-     "title": "알고보면 맛집은 서울에 제일많은것처럼 오사카맛집은 백화점 푸드코트? | 시장가는엄마의 한신,한큐,다이마루백화점 마트투어",
-     "channel": "할수뽀 HalsooBbo",
-     "date": "",
-     "dur": 1183,
-     "views": 3296
-    },
-    {
-     "id": "--DvkqO_opU",
-     "title": "98%가 일본 현지인 손님뿐이었던 오사카 맛집",
-     "channel": "정준하하하",
-     "date": "",
-     "dur": 787,
-     "views": 241805
+     "views": null
     },
     {
      "id": "3veG35EE6sQ",
      "title": "오사카 우메다에서 꼭 먹어야할 맛집 3군데 추전",
-     "channel": "아재팬",
+     "channel": "",
      "date": "",
      "dur": 551,
-     "views": 9264
+     "views": null
+    },
+    {
+     "id": "SR94Lzf8_sM",
+     "title": "🇯🇵 오사카 ep.2🐷 우메다 찐맛집 대방출+교토 자유여행🌿(주유패스/한큐패스 관광 코스 추천)",
+     "channel": "",
+     "date": "",
+     "dur": 2317,
+     "views": null
+    },
+    {
+     "id": "--DvkqO_opU",
+     "title": "98%가 일본 현지인 손님뿐이었던 오사카 맛집",
+     "channel": "",
+     "date": "",
+     "dur": 787,
+     "views": null
+    },
+    {
+     "id": "mRptijLVq1I",
+     "title": "일본 오사카역 우메다역 인근 가성비 맛집 3 ▶ 대기없는 로컬맛집 돈코츠라면 맛집 오코노미야키 맛집 브런치 맛집 오사카 맛집 가성비맛집",
+     "channel": "",
+     "date": "",
+     "dur": 484,
+     "views": null
     },
     {
      "id": "AV2pX6Q5ZPA",
      "title": "오사카 먹방 여행 ep.1 🇯🇵 실패 없는 돼지런한 우메다 먹방 코스 (구글맵 공유)",
-     "channel": "레코 reco",
+     "channel": "",
      "date": "",
      "dur": 1647,
-     "views": 73988
+     "views": null
+    },
+    {
+     "id": "rQwvWpK7XLc",
+     "title": "목숨 걸고 엄선한 오사카 맛집 티어리스트",
+     "channel": "",
+     "date": "",
+     "dur": 1208,
+     "views": null
     }
    ]
   },
@@ -432,7 +432,7 @@
      "channel": "또 떠나는 남자 ddoddunam",
      "date": "",
      "dur": 854,
-     "views": 278656
+     "views": 278867
     },
     {
      "id": "ZqI_nVDYhvk",
@@ -440,31 +440,15 @@
      "channel": "예스준 - 세계일주 하는 직장인",
      "date": "",
      "dur": 1403,
-     "views": 820070
+     "views": 822095
     },
     {
-     "id": "7sWhr5PTk34",
-     "title": "부산에서 배 타고 오사카 가는 길 | 팬스타 미라클호 탑승기",
-     "channel": "야집",
+     "id": "VT804bgkkU0",
+     "title": "EP32.교토를 배타고 간다고?  팬스타크루즈 7일 직접 타보니",
+     "channel": "떠납시다",
      "date": "",
-     "dur": 601,
-     "views": 2110
-    },
-    {
-     "id": "Ti1JqMV_VlQ",
-     "title": "부산항에서 펜스타크루즈 타고, 일본 \"오사카\" 까지",
-     "channel": "팽만이",
-     "date": "",
-     "dur": 1193,
-     "views": 7017
-    },
-    {
-     "id": "RfEWyLFkmvY",
-     "title": "[1박 2일 밥 포함 20만원?!] 오사카에서 부산까지 최신 럭셔리 크루즈 여행 | 팬스타 미라클",
-     "channel": "Solo Solo Travel",
-     "date": "",
-     "dur": 2880,
-     "views": 488475
+     "dur": 2364,
+     "views": 7542
     },
     {
      "id": "9y4Z93SEsHo",
@@ -472,15 +456,15 @@
      "channel": "삭휘 SakHwi",
      "date": "",
      "dur": 1608,
-     "views": 583749
+     "views": 583869
     },
     {
-     "id": "pgSQxGh4XEU",
-     "title": "4K 배에서 자고 일어나니 일본?! 🇯🇵 팬스타 미라클호 2박3일 크루즈 여행",
-     "channel": "흥글이TV ",
+     "id": "Y40ZaY-y0Sk",
+     "title": "이지혜 기절한 오사카행 5성급 크루즈여행 내돈내산 솔직후기(효도여행 강추)",
+     "channel": "밉지않은 관종언니",
      "date": "",
-     "dur": 2041,
-     "views": 3663
+     "dur": 1629,
+     "views": 406636
     },
     {
      "id": "3m_pSsIzN7o",
@@ -488,7 +472,23 @@
      "channel": "강호의발바닥TV",
      "date": "",
      "dur": 689,
-     "views": 273915
+     "views": 273946
+    },
+    {
+     "id": "RfEWyLFkmvY",
+     "title": "[1박 2일 밥 포함 20만원?!] 오사카에서 부산까지 최신 럭셔리 크루즈 여행 | 팬스타 미라클",
+     "channel": "Solo Solo Travel",
+     "date": "",
+     "dur": 2880,
+     "views": 488968
+    },
+    {
+     "id": "NeHzNN4yNZw",
+     "title": "비행기 대신 크루즈🚢 오사카에서 부산까지! 팬스타 크루즈 1박 2일 여행기 #팬스타크루즈 #오사카부산 #크루즈여행",
+     "channel": "Travel with Harry",
+     "date": "",
+     "dur": 391,
+     "views": 1254
     }
    ]
   },
@@ -502,7 +502,7 @@
      "channel": "책쓰는 미식가",
      "date": "",
      "dur": 1100,
-     "views": 180778
+     "views": 182167
     },
     {
      "id": "U3Jj4TXIDw8",
@@ -510,7 +510,7 @@
      "channel": "소소하지만 굉장해",
      "date": "",
      "dur": 146,
-     "views": 1906
+     "views": 2054
     },
     {
      "id": "Sm0CqVQizXU",
@@ -518,15 +518,7 @@
      "channel": "뚜벅로그",
      "date": "",
      "dur": 227,
-     "views": 17960
-    },
-    {
-     "id": "NZQpHKgnEKs",
-     "title": "간사이공항에서 난바역 라피트 왕복",
-     "channel": "Route Air",
-     "date": "",
-     "dur": 161,
-     "views": 9550
+     "views": 18000
     },
     {
      "id": "OntIy_cy7Gc",
@@ -534,23 +526,15 @@
      "channel": "EUNIYU",
      "date": "",
      "dur": 365,
-     "views": 95113
+     "views": 95167
     },
     {
-     "id": "mcW8On8OIFA",
-     "title": "청주 출발 오사카 간사이 공항에서 난카이 난바역 가는 방법",
-     "channel": "익트레블 Eat Travel",
+     "id": "NZQpHKgnEKs",
+     "title": "간사이공항에서 난바역 라피트 왕복",
+     "channel": "Route Air",
      "date": "",
-     "dur": 399,
-     "views": 3333
-    },
-    {
-     "id": "1qBh_m1vYFQ",
-     "title": "오사카 여행 필수 정보:간사이 공항에서 오사카시내 난바 가기 완벽 가이드! 라피트 슈퍼시트와 레귤러시트 비교! (주의사항, 꿀팁 대방출)",
-     "channel": "JOYS 조이스 (댕서)",
-     "date": "",
-     "dur": 488,
-     "views": 82852
+     "dur": 161,
+     "views": 9635
     },
     {
      "id": "bcZfCzj4ios",
@@ -558,7 +542,23 @@
      "channel": "JOYS 조이스 (댕서)",
      "date": "",
      "dur": 405,
-     "views": 62652
+     "views": 62710
+    },
+    {
+     "id": "IDcZt-Vzs-U",
+     "title": "오사카 간사이공항 2터미널에서 1터미널 가는방법 라피트 타는법",
+     "channel": "직트트래블 JIKT",
+     "date": "",
+     "dur": 174,
+     "views": 23736
+    },
+    {
+     "id": "ilmXqy084a8",
+     "title": "난카이 난바역에서 간사이 국제공항가는 라피트를 타러 가는 길",
+     "channel": "코저씨[Dev.Song]",
+     "date": "",
+     "dur": 102,
+     "views": 84845
     }
    ]
   }
